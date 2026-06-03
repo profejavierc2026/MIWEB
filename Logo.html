@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Logo del Proyecto</title>
+    <style>
+    body {
+        background-image: url('image/fondoAzulj.jpg') !important;
+        background-size: cover !important;
+        background-attachment: fixed !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        color: #26959E !important;
+    }
+
+        body { 
+            font-family: sans-serif; 
+            padding: 20px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            text-align: center;
+            background-color: #26959E;
+        }
+        .logo-container {
+            margin: 40px 0;
+        }
+        .interactive-logo {
+            max-width: 500px;
+            width: 100%;
+            border: 8px solid #FFFDD0; /* Borde color crema */
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+        .interactive-logo:hover {
+            transform: rotate(2deg) scale(1.05);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+            border-color: #F5F5DC; /* Tonalidad de crema ligeramente distinta al hover */
+        }
+    </style>
+</head>
+<body>
+    <h1>Logo del Proyecto</h1>
+    <div class="logo-container">
+        <img src="image/logo.png" alt="Logo del Proyecto" class="interactive-logo">
+    </div>
+    <audio src="image/music.mp3" autoplay loop></audio>
+    <p>Identidad visual del Proyecto ESP32.</p>
+</body>
+</html>
+
+
+
+
+

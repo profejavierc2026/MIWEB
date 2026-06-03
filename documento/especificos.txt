@@ -1,0 +1,20 @@
+
+Diseñar una arquitectura de actuadores modular utilizando servomotores para el control del mecanismo de apertura y dispensación adaptable a diferentes granulometrías de sal
+
+Desarrollar el firmware en C++ para ESP32, integrando sensores de peso de precisión y flujo para garantizar una medición exacta en gramos, superando la limitación de los sistemas basados únicamente en tiempo de apertura
+
+Implementar protocolos de comunicación para la gestión de los componentes electrónicos y la interacción con los módulos periféricos.
+
+
+Implementar un módulo de visión artificial (Edge AI) capaz de identificar el tipo de plato y el contexto culinario en tiempo real para sugerir la dosificación óptima
+
+Desarrollar un algoritmo de IA adaptativo y ligero que realice un entrenamiento incremental local para aprender las preferencias del usuario sin depender de la nube, garantizando la privacidad de los datos
+
+Establecer un puente de conectividad IoT que vincule el dispositivo con una base de datos en Google Sheets, permitiendo el almacenamiento del historial de consumo y la telemetría del sistema en tiempo real
+
+Configurar un sistema de alertas y monitoreo basado en los límites de ingesta recomendados por la OMS (<5g de sal al día), facilitando el seguimiento de la salud preventiva del usuario
+
+
+Desarrollar un Gemelo Digital (Digital Twin) en el entorno Processing, compilado como un ejecutable para Windows, que visualice el estado físico del salero, los niveles de carga y el proceso de dispensación actual de forma sincronizada con el hardware
+
+Diseñar una interfaz de usuario intuitiva dentro del Digital Twin que permita la supervisión del sistema y la interacción hombre-máquina inspirada en principios de diseño inclusivo

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang='es'>
+
+<head>
+    <meta charset='UTF-8'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto - InmoTech</title>
+    <style>
+        body {
+            background-image: url('image/fondoAzulj.jpg') !important;
+            background-size: cover !important;
+            background-attachment: fixed !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            color: #26959E !important;
+        }
+
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #26959E;
+            --bg: #f8fafc;
+            --text: #334155;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 40px;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            color: var(--secondary);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #64748b;
+        }
+
+        /* General Image Styles */
+        .general-image-section {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .image-card {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: #fff;
+            border: 2px solid #f1f5f9;
+        }
+
+        .image-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(38, 149, 158, 0.2);
+            border-color: #26959E;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: filter 0.3s ease;
+        }
+
+        .image-card:hover img {
+            filter: brightness(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(38, 149, 158, 0.8) 0%, transparent 40%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .image-card:hover .image-overlay {
+            opacity: 1;
+        }
+
+        .click-hint {
+            color: #fff;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Objectives Section Styles */
+        .objectives-section {
+            margin-top: 60px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 40px;
+        }
+
+        .objectives-title {
+            color: var(--secondary);
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .objective-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .objective-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 6px 20px rgba(38, 149, 158, 0.15);
+        }
+
+        .objective-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            background: rgba(38, 149, 158, 0.1);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            overflow: hidden; /* For images */
+        }
+
+        .objective-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .objective-card:hover .objective-icon img {
+            transform: scale(1.2);
+        }
+
+        .objective-text {
+            font-size: 1rem;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .verb-tag {
+            font-weight: bold;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Proyecto</h1>
+        <p>Bienvenido a la sección del proyecto. Aquí encontrarás toda la documentación relevante y el desarrollo de nuestra iniciativa.</p>
+        <div style="margin-bottom: 30px; display: inline-block; background: #f1f5f9; padding: 10px 20px; border-radius: 30px; border: 1px solid #e2e8f0;">
+            <audio id="audioProyecto" src="sound/proyecto.wav"></audio>
+            <a href="javascript:void(0);" onclick="document.getElementById('audioProyecto').play()" style="color: var(--accent); text-decoration: none; font-weight: 600; font-size: 1rem; transition: all 0.3s ease; display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 1.2rem;">🔊</span> Reproducir sonido
+            </a>
+        </div>
+
+        <div class="general-image-section">
+            <div class="image-card">
+                <a href="image/general.png" target="_blank" title="Ver imagen completa">
+                    <img src="image/general.png" alt="Visión General del Proyecto">
+                    <div class="image-overlay">
+                        <span class="click-hint">Ampliar Imagen 🔍</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="image-card" style="margin-top: 30px;">
+                <a href="image/g1.png" target="_blank" title="Ver imagen completa">
+                    <img src="image/g1.png" alt="Gráfico del Proyecto">
+                    <div class="image-overlay">
+                        <span class="click-hint">Ampliar Imagen 🔍</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="objectives-section">
+            <h2 class="objectives-title">Objetivos Específicos</h2>
+            <div class="objectives-grid">
+                <div class="objective-card">
+                    <div class="objective-icon">
+                        <img src="image/oe2.jpeg" alt="Diseñar">
+                    </div>
+                    <span class="verb-tag">Diseñar</span>
+                    <p class="objective-text">Diseñar una arquitectura de actuadores modular utilizando servomotores para el control del mecanismo de apertura y dispensación adaptable a diferentes granulometrías de sal.</p>
+                </div>
+
+                <div class="objective-card">
+                    <div class="objective-icon">
+                        <img src="image/oe3.jpg" alt="Desarrollar">
+                    </div>
+                    <span class="verb-tag">Desarrollar</span>
+                    <p class="objective-text">Desarrollar el firmware en C++ para ESP32, integrando sensores de peso de precisión y flujo para garantizar una medición exacta en gramos, superando la limitación de los sistemas basados únicamente en tiempo de apertura.</p>
+                </div>
+
+                <div class="objective-card">
+                    <div class="objective-icon">
+                        <img src="image/oe4.jpg" alt="Implementar">
+                    </div>
+                    <span class="verb-tag">Implementar</span>
+                    <p class="objective-text">Implementar protocolos de comunicación para la gestión de los componentes electrónicos y la interacción con los módulos periféricos.</p>
+                </div>
+
+                <div class="objective-card">
+                    <div class="objective-icon">
+                        <img src="image/oe5.jpg" alt="Implementar">
+                    </div>
+                    <span class="verb-tag">Implementar</span>
+                    <p class="objective-text">Implementar un módulo de visión artificial (Edge AI) capaz de identificar el tipo de plato y el contexto culinario en tiempo real para sugerir la dosificación óptima.</p>
+                </div>
+
+                <div class="objective-card">
+                    <div class="objective-icon">
+                        <img src="image/oe6.jpg" alt="Desarrollar">
+                    </div>
+                    <span class="verb-tag">Desarrollar</span>
+                    <p class="objective-text">Desarrollar un algoritmo de IA adaptativo y ligero que realice un entrenamiento incremental local para aprender las preferencias del usuario sin depender de la nube, garantizando la privacidad de los datos.</p>
+                </div>
+
+                <div class="objective-card">
+                    <div class="objective-icon">
+                        <img src="image/oe7.jpg" alt="Establecer">
+                    </div>
+                    <span class="verb-tag">Establecer</span>
+                    <p class="objective-text">Establecer un puente de conectividad IoT que vincule el dispositivo con una base de datos en Google Sheets, permitiendo el almacenamiento del historial de consumo y la telemetría del sistema en tiempo real.</p>
+                </div>
+
+                <div class="objective-card">
+                    <div class="objective-icon">
+                        <img src="image/oe8.jpg" alt="Configurar">
+                    </div>
+                    <span class="verb-tag">Configurar</span>
+                    <p class="objective-text">Configurar un sistema de alertas y monitoreo basado en los límites de ingesta recomendados por la OMS (&lt;5g de sal al día), facilitando el seguimiento de la salud preventiva del usuario.</p>
+                </div>
+
+                <div class="objective-card">
+                    <div class="objective-icon">
+                        <img src="image/oe9.jpg" alt="Desarrollar">
+                    </div>
+                    <span class="verb-tag">Desarrollar</span>
+                    <p class="objective-text">Desarrollar un Gemelo Digital (Digital Twin) en el entorno Processing, compilado como un ejecutable para Windows, que visualice el estado físico del salero, los niveles de carga y el proceso de dispensación actual de forma sincronizada con el hardware.</p>
+                </div>
+
+                <div class="objective-card">
+                    <div class="objective-icon">
+                        <img src="image/oe2.jpeg" alt="Diseñar">
+                    </div>
+                    <span class="verb-tag">Diseñar</span>
+                    <p class="objective-text">Diseñar una interfaz de usuario intuitiva dentro del Digital Twin que permita la supervisión del sistema y la interacción hombre-máquina inspirada en principios de diseño inclusivo.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,536 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemelo Digital | Innovación y Eficiencia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Lora:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+    body {
+        background-image: url('image/fondoAzulj.jpg') !important;
+        background-size: cover !important;
+        background-attachment: fixed !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        color: #26959E !important;
+    }
+
+        :root {
+            --primary-color: #00674b;
+            --secondary-color: #82b440;
+            --text-dark: #1a1a1a;
+            --text-muted: #666666;
+            --bg-light: #26959E;
+            --bg-gray: #f9f9f9;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Lora', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background: var(--white);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-family: 'Lora', serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(0, 103, 75, 0.9), rgba(0, 103, 75, 0.9)), url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=2070') center/cover;
+            padding: 120px 0;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* --- Content Sections --- */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Grid Layouts --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(0, 103, 75, 0.1);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            font-size: 30px;
+            margin: 0 auto 25px;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-icon {
+            background: var(--secondary-color);
+            color: var(--white);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* --- About Section --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 20px 20px 0px var(--secondary-color);
+        }
+
+        .about-text h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-muted);
+        }
+
+        /* --- Benefits Section --- */
+        .bg-gray-section {
+            background: var(--bg-gray);
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .benefit-icon {
+            color: var(--secondary-color);
+            font-size: 20px;
+        }
+
+        .benefit-content h4 {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 80px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 2fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 25px;
+            font-size: 20px;
+        }
+
+        .footer-col p {
+            opacity: 0.8;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            padding-left: 10px;
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.6;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero-btns {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container navbar">
+        <nav>
+            <a href="home.html" class="logo">DigitalTwin</a>
+            <ul class="nav-links">
+                <li><a href="home.html">Inicio</a></li>
+                <li><a href="Proyecto.html">Proyecto</a></li>
+                <li><a href="Contenidos.html">Contenidos</a></li>
+                <li><a href="Evidencias.html">Evidencias</a></li>
+            </ul>
+            <a href="Autores.html" class="btn btn-primary">Contacto</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>El Futuro es Hoy: Gemelos Digitales para un Mundo Inteligente</h1>
+            <p>Transforme la manera en que diseña, opera y optimiza sus activos físicos a través de réplicas virtuales precisas y en tiempo real.</p>
+            <div class="hero-btns">
+                <a href="#about" class="btn btn-primary">Descubrir Más</a>
+                <a href="Proyecto.html" class="btn btn-outline">Ver Proyecto</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container">
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&q=80&w=2070" alt="Concepto de Gemelo Digital">
+            </div>
+            <div class="about-text">
+                <h2>¿Qué es un Gemelo Digital?</h2>
+                <p>Un <strong>Gemelo Digital</strong> es una representación virtual dinámica de un objeto físico, proceso o sistema. A diferencia de un modelo 3D estático, se actualiza continuamente mediante sensores IoT y datos en tiempo real.</p>
+                <p>Esta conexión permite simular el comportamiento, predecir fallos y optimizar el rendimiento antes de realizar cualquier cambio en el mundo físico, reduciendo riesgos y costes operativos de forma drástica.</p>
+                <a href="#features" class="btn btn-primary">Explorar Funciones</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="bg-gray-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Características Clave</h2>
+                <p>Nuestra visión de los gemelos digitales integra las tecnologías más avanzadas del mercado para ofrecer soluciones integrales.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-icon">📡</div>
+                    <h3>Datos en Tiempo Real</h3>
+                    <p>Integración fluida con sensores IoT para una sincronización perfecta entre el activo real y su gemelo virtual.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔮</div>
+                    <h3>Análisis Predictivo</h3>
+                    <p>Utilice IA para anticipar problemas antes de que ocurran, permitiendo un mantenimiento preventivo inteligente.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🏗️</div>
+                    <h3>Simulación de Escenarios</h3>
+                    <p>Pruebe cambios de diseño o procesos en el entorno virtual sin riesgo para la operación física.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits & Cases Section -->
+    <section class="container">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2>Beneficios Estratégicos</h2>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h4>Eficiencia Operativa</h4>
+                        <p>Reduzca el tiempo de inactividad y optimice el consumo de recursos en tiempo real.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h4>Reducción de Costes</h4>
+                        <p>Ahorre en prototipado físico y evite reparaciones de emergencia costosas.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div class="benefit-content">
+                        <h4>Toma de Decisiones</h4>
+                        <p>Información basada en datos precisos para decisiones estratégicas más acertadas.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2072" alt="Análisis de Datos">
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Grid -->
+    <section class="bg-gray-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Casos de Uso Principales</h2>
+                <p>Los gemelos digitales están revolucionando múltiples industrias alrededor del mundo.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-icon">🏭</div>
+                    <h3>Industria 4.0</h3>
+                    <p>Optimización de líneas de producción y gestión inteligente de inventarios en fábricas inteligentes.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🏥</div>
+                    <h3>Salud</h3>
+                    <p>Réplicas de órganos o sistemas biológicos para planificar cirugías complejas y personalizar tratamientos.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🏙️</div>
+                    <h3>Smart Cities</h3>
+                    <p>Gestión eficiente de flujos de tráfico, redes de energía y servicios urbanos a escala de ciudad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo" style="color: var(--white); margin-bottom: 20px; display: block;">DigitalTwin</a>
+                <p>Líderes en la integración de tecnologías de Gemelo Digital para la transformación industrial y tecnológica.</p>
+                <p>&copy; 2026 InmoTech Project. Todos los derechos reservados.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Enlaces Rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="home.html">Inicio</a></li>
+                    <li><a href="Proyecto.html">Proyecto</a></li>
+                    <li><a href="Contenidos.html">Contenidos</a></li>
+                    <li><a href="Autores.html">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Servicios</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Simulación IoT</a></li>
+                    <li><a href="#">Análisis de Datos</a></li>
+                    <li><a href="#">Mantenimiento Predictivo</a></li>
+                    <li><a href="#">Consultoría</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Boletín</h3>
+                <p>Suscríbase para recibir las últimas novedades en tecnología.</p>
+                <div style="display: flex; gap: 10px;">
+                    <input type="email" placeholder="Email" style="padding: 10px; border-radius: 5px; border: none; flex: 1;">
+                    <button class="btn btn-primary" style="padding: 10px 20px; background: var(--secondary-color);">OK</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            Hecho con ❤️ para el curso de Web 1.15
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
+
+
+
+
+

@@ -1,0 +1,278 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitÃ¡cora de Proyecto | InmoTech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Lora:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+    body {
+        background-image: url('image/fondoAzulj.jpg') !important;
+        background-size: cover !important;
+        background-attachment: fixed !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        color: #26959E !important;
+    }
+
+        :root {
+            --primary-color: #00674b;
+            --secondary-color: #82b440;
+            --text-dark: #1a1a1a;
+            --text-muted: #666666;
+            --bg-light: #26959E;
+            --bg-gray: #f9f9f9;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--bg-gray);
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Lora', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header --- */
+        header {
+            background: var(--primary-color);
+            padding: 60px 0;
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* --- BitÃ¡cora Section --- */
+        .bitacora-container {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-bottom: 60px;
+        }
+
+        .section-intro {
+            margin-bottom: 40px;
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 20px;
+        }
+
+        .section-intro h2 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* --- Table Styling --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: left;
+            padding: 15px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eeeeee;
+            vertical-align: top;
+        }
+
+        tr:hover {
+            background-color: #26959E;
+        }
+
+        .date-cell {
+            font-weight: 600;
+            color: var(--primary-color);
+            width: 150px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-completed {
+            background: #e6f4ea;
+            color: #1e7e34;
+        }
+
+        .status-progress {
+            background: #fff4e5;
+            color: #b7791f;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            opacity: 0.7;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: var(--secondary-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-back:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .bitacora-container {
+                padding: 20px;
+            }
+
+            th,
+            td {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+
+            .date-cell {
+                width: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <h1>BitÃ¡cora de Proyecto</h1>
+            <p>Registro detallado del progreso y evoluciÃ³n de InmoTech</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="bitacora-container">
+            <div class="section-intro">
+                <h2>Seguimiento de Actividades</h2>
+                <p>Este documento registra las fases de diseÃ±o, desarrollo e implementaciÃ³n del sistema IoT y su Gemelo
+                    Digital.</p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Actividad / Fase</th>
+                        <th>DescripciÃ³n</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="date-cell">09/03/2026</td>
+                        <td>Interfaz de BitÃ¡cora</td>
+                        <td>CreaciÃ³n y diseÃ±o de la pÃ¡gina de bitÃ¡cora integrada al sistema web.</td>
+                        <td><span class="status-badge status-completed">Completado</span></td>
+                    </tr>
+                    <tr>
+                        <td class="date-cell">06/03/2026</td>
+                        <td>Refuerzo de DiseÃ±o</td>
+                        <td>ActualizaciÃ³n de la pÃ¡gina Digital Twin con estÃ©tica premium y recursos visuales.</td>
+                        <td><span class="status-badge status-completed">Completado</span></td>
+                    </tr>
+                    <tr>
+                        <td class="date-cell">04/03/2026</td>
+                        <td>DiseÃ±o Global</td>
+                        <td>AplicaciÃ³n de fondos y estilos unificados en todos los mÃ³dulos del sitio.</td>
+                        <td><span class="status-badge status-completed">Completado</span></td>
+                    </tr>
+                    <tr>
+                        <td class="date-cell">11/02/2026</td>
+                        <td>Lectura Serial</td>
+                        <td>Desarrollo del script Python para la captura de datos desde Arduino Mega.</td>
+                        <td><span class="status-badge status-completed">Completado</span></td>
+                    </tr>
+                    <tr>
+                        <td class="date-cell">En curso</td>
+                        <td>IntegraciÃ³n IoT</td>
+                        <td>SincronizaciÃ³n de datos en tiempo real entre el hardware y el modelo virtual.</td>
+                        <td><span class="status-badge status-progress">En Progreso</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="text-align: center;">
+                <a href="home.html" class="btn-back">Volver al Inicio</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 InmoTech Project - InnovaciÃ³n en Gemelos Digitales</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
+
+
+
+
